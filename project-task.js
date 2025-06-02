@@ -15,7 +15,6 @@ This activity helps practice spotting and fixing common JSON mistakes such as:
 - Invalid data types
 */
 
-
 // ============================================
 // 🧭 Instructions:
 // ============================================
@@ -39,25 +38,26 @@ but it contains multiple syntax errors that prevent it from being parsed.
 - A list of the corrections made and why each was necessary
 */
 
-
 // ============================================
 // 🔍 Provided JSON File with Errors
 // ============================================
 
-const invalidBookingJSON = `
+
+
+//no need to be stored in the variable and no need backtick
 {
   "hotelName": "Grand City Hotel",
-  "checkInDate": "2024-05-15"
+  "checkInDate": "2024-05-15", //missing coma
   "checkOutDate": "2024-05-20",
   "guests": [
     {
-      name: "Alice Johnson",
+      "name": "Alice Johnson", // name was not properly quoted
       "age": 30,
       "email": "alice.johnson@example.com"
     },
     {
       "name": "Bob Smith",
-      "age": undefined,
+      "age": "undefined",  //undefined was not properly qotoed
       "email": "bob.smith@example"
     }
   ],
@@ -67,8 +67,7 @@ const invalidBookingJSON = `
     "amenities": ["WiFi", "Breakfast", "Parking",]
   }
 }
-`;
-
+;
 
 // ============================================
 // ✅ Requirements
@@ -78,10 +77,10 @@ const invalidBookingJSON = `
 - Use a JSON validator or linter (e.g., https://jsonlint.com/) to test your final version
 - Keep track of each fix:
   • What was wrong?
+  
   • Why is it a problem in JSON?
   • What did you change to fix it?
 */
-
 
 // ============================================
 // 🤔 Follow-Up Questions
@@ -91,11 +90,13 @@ const invalidBookingJSON = `
 💬 Reflect and answer the following:
 
 1️⃣ What tools or techniques did you use to identify the errors?
-
+ I read through it and found couple of mistakes that was not properly qoted
 2️⃣ How did you confirm that your corrected JSON file was valid?
-
+I used validator jsonlint.com to validate my answer
 3️⃣ Which errors were the most difficult to spot? Why?
-
+I did not spot that whole thing was written with backticks. 
+The validator figured out. It does not need to be in variable. The dates were wrong
 4️⃣ What strategies can help you avoid these kinds of errors in the future?
    (e.g., syntax highlighting, linters, writing JSON by example)
+   Proof read several times, and using json validators will help avoid these kind of errors in the future
 */

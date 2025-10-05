@@ -44,30 +44,60 @@ but it contains multiple syntax errors that prevent it from being parsed.
 // 🔍 Provided JSON File with Errors
 // ============================================
 
-const invalidBookingJSON = `
+// Original Buggy JSON File
+
+/*
+const invalidBookingJSON = `       // Does not require declaration of variable, should start with object
 {
   "hotelName": "Grand City Hotel",
-  "checkInDate": "2024-05-15"
+  "checkInDate": "2024-05-15"      // Missing comma
   "checkOutDate": "2024-05-20",
   "guests": [
     {
-      name: "Alice Johnson",
+      name: "Alice Johnson",       // Missing quotes around "name"
       "age": 30,
       "email": "alice.johnson@example.com"
     },
     {
       "name": "Bob Smith",
-      "age": undefined,
+      "age": undefined,            // JSON does not accept undefined as a value
       "email": "bob.smith@example"
     }
   ],
   "roomDetails": {
     "type": "Suite",
     "pricePerNight": 200,
-    "amenities": ["WiFi", "Breakfast", "Parking",]
+    "amenities": ["WiFi", "Breakfast", "Parking",]   // Remove extra comma after "Parking"
   }
 }
-`;
+`;       // Remove semi-colon after the last curly brace
+*/
+
+
+// Fixed JSON File
+
+{
+  "hotelName": "Grand City Hotel",
+  "checkInDate": "2024-05-15",
+  "checkOutDate": "2024-05-20",
+  "guests": [
+    {
+      "name": "Alice Johnson",
+      "age": 30,
+      "email": "alice.johnson@example.com"
+    },
+    {
+      "name": "Bob Smith",
+      "age": null,
+      "email": "bob.smith@example"
+    }
+  ],
+  "roomDetails": {
+    "type": "Suite",
+    "pricePerNight": 200,
+    "amenities": ["WiFi", "Breakfast", "Parking"]
+  }
+}
 
 
 // ============================================
@@ -91,11 +121,15 @@ const invalidBookingJSON = `
 💬 Reflect and answer the following:
 
 1️⃣ What tools or techniques did you use to identify the errors?
+- I went through each line of code line-by-line and carefully inspected to ensure there were no errors present.
 
 2️⃣ How did you confirm that your corrected JSON file was valid?
+- I verified with both JSONLint and Code Beautify afterwards.
 
 3️⃣ Which errors were the most difficult to spot? Why?
+- Syntax errors were tough to spot, especially because JS normally ignores extra syntax and I have been accustomed to reading JS code. 
 
 4️⃣ What strategies can help you avoid these kinds of errors in the future?
    (e.g., syntax highlighting, linters, writing JSON by example)
+   - Syntax highlighting is very helpful. I used both JSONLint and Code Beautify, and I had an example of a valid JSON file open so that I could reference it.
 */

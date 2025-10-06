@@ -1,101 +1,60 @@
 /*
 ===========================================
 🏨 JSON Syntax Debugging: Hotel Booking Data
+— Corrections & Explanations
 ===========================================
 
-🎯 Objective:
-Students will analyze a JSON file containing multiple syntax errors,
-identify the issues, and correct them.
+1) Missing comma after "checkInDate"
+   • Problem: JSON requires commas between key–value pairs.
+   • Fix: Added a comma after "2024-05-15".
 
-This activity helps practice spotting and fixing common JSON mistakes such as:
-- Missing commas
-- Incorrect use of quotation marks
-- Unmatched brackets/braces
-- Trailing commas
-- Invalid data types
+2) Unquoted key: name
+   • Problem: In JSON, all object keys MUST be double-quoted strings.
+   • Fix: Changed  name: "Alice Johnson"  →  "name": "Alice Johnson"
+
+3) Invalid value: undefined
+   • Problem: JSON does NOT support `undefined` (valid types: string, number, boolean, object, array, null).
+   • Fix: Replaced  "age": undefined  →  "age": null
+   • Note: If you know Bob’s real age, replace null with a number.
+
+4) Trailing comma in array
+   • Problem: Trailing commas are invalid in JSON arrays/objects.
+   • Fix: Removed the comma after "Parking" in amenities.
+
+(Non-syntax note)
+• "bob.smith@example" is a valid JSON string, but *may* be an invalid email format.
+  It’s NOT a JSON error, so left as-is. You can correct for data quality later.
 */
 
-
-// ============================================
-// 🧭 Instructions:
-// ============================================
-
-/*
-📘 Scenario:
-You’re a developer on a team building a travel booking API.
-
-A teammate submitted a JSON file to represent a hotel booking, 
-but it contains multiple syntax errors that prevent it from being parsed.
-
-🔧 Your Task:
-1️⃣ Review the provided JSON file
-2️⃣ Identify all syntax errors
-3️⃣ Write down what each error is and why it causes a problem
-4️⃣ Correct the JSON structure so that it is valid
-5️⃣ Validate your corrected version using a JSON linter or validator
-
-🧪 Deliverables:
-- A corrected version of the JSON
-- A list of the corrections made and why each was necessary
-*/
-
-
-// ============================================
-// 🔍 Provided JSON File with Errors
-// ============================================
-
-const invalidBookingJSON = `
+const correctedBookingJSON = `
 {
   "hotelName": "Grand City Hotel",
-  "checkInDate": "2024-05-15"
+  "checkInDate": "2024-05-15",
   "checkOutDate": "2024-05-20",
   "guests": [
     {
-      name: "Alice Johnson",
+      "name": "Alice Johnson",
       "age": 30,
       "email": "alice.johnson@example.com"
     },
     {
       "name": "Bob Smith",
-      "age": undefined,
+      "age": null,
       "email": "bob.smith@example"
     }
   ],
   "roomDetails": {
     "type": "Suite",
     "pricePerNight": 200,
-    "amenities": ["WiFi", "Breakfast", "Parking",]
+    "amenities": ["WiFi", "Breakfast", "Parking"]
   }
 }
 `;
 
-
-// ============================================
-// ✅ Requirements
-// ============================================
-
-/*
-- Use a JSON validator or linter (e.g., https://jsonlint.com/) to test your final version
-- Keep track of each fix:
-  • What was wrong?
-  • Why is it a problem in JSON?
-  • What did you change to fix it?
-*/
-
-
-// ============================================
-// 🤔 Follow-Up Questions
-// ============================================
-
-/*
-💬 Reflect and answer the following:
-
-1️⃣ What tools or techniques did you use to identify the errors?
-
-2️⃣ How did you confirm that your corrected JSON file was valid?
-
-3️⃣ Which errors were the most difficult to spot? Why?
-
-4️⃣ What strategies can help you avoid these kinds of errors in the future?
-   (e.g., syntax highlighting, linters, writing JSON by example)
-*/
+// Quick local validation 
+try {
+  JSON.parse(correctedBookingJSON);
+  console.log("JSON parses successfully. Ready to validate in JSONLint/CodeBeautify.");
+} catch (err) {
+  console.error("JSON parse failed:", err.message);
+}

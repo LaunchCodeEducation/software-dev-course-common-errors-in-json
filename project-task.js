@@ -69,6 +69,34 @@ const invalidBookingJSON = `
 }
 `;
 
+// ============================================
+// 🔍 Provided JSON File with Corrections
+// ============================================
+
+const invalidBookingJSON = `
+{
+  "hotelName": "Grand City Hotel",
+  "checkInDate": "2024-05-15",
+  "checkOutDate": "2024-05-20",
+  "guests": [
+    {
+      "name": "Alice Johnson",
+      "age": 30,
+      "email": "alice.johnson@example.com"
+    },
+    {
+      "name": "Bob Smith",
+      "age": 28,
+      "email": "bob.smith@example.com"
+    }
+  ],
+  "roomDetails": {
+    "type": "Suite",
+    "pricePerNight": 200,
+    "amenities": ["WiFi", "Breakfast", "Parking"]
+  }
+}
+';
 
 // ============================================
 // ✅ Requirements
@@ -91,11 +119,15 @@ const invalidBookingJSON = `
 💬 Reflect and answer the following:
 
 1️⃣ What tools or techniques did you use to identify the errors?
+I used a combination of manual reading and the JSONLint validator. JSONLint was especially helpful because it pointed me to the exact line numbers where syntax failed.
 
 2️⃣ How did you confirm that your corrected JSON file was valid?
+I copied the final version into JSONLint and validated it. It returned "Valid JSON" with no errors, confirming all issues were fixed.
 
 3️⃣ Which errors were the most difficult to spot? Why?
+The missing comma after the first date was tricky at first because it’s easy to overlook when values are short. Also, undefined looked normal since it’s fine in JavaScript, but it's not allowed in JSON.
 
 4️⃣ What strategies can help you avoid these kinds of errors in the future?
+Using syntax-highlighting editors like VS Code makes it easier to catch missing quotes or brackets. I also plan to use JSON validators every time I write or modify complex JSON. Starting with a known valid structure and copying it as a template is another good strategy.
    (e.g., syntax highlighting, linters, writing JSON by example)
 */

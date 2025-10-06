@@ -44,30 +44,30 @@ but it contains multiple syntax errors that prevent it from being parsed.
 // 🔍 Provided JSON File with Errors
 // ============================================
 
-const invalidBookingJSON = `
+const invalidBookingJSON = ` // EDIT: we don't need to define variables in JSON files 
 {
   "hotelName": "Grand City Hotel",
-  "checkInDate": "2024-05-15"
+  "checkInDate": "2024-05-15" // EDIT: missing comma
   "checkOutDate": "2024-05-20",
   "guests": [
     {
-      name: "Alice Johnson",
+      name: "Alice Johnson", // EDIT: missing quotation marks
       "age": 30,
       "email": "alice.johnson@example.com"
     },
     {
       "name": "Bob Smith",
-      "age": undefined,
+      "age": undefined, // EDIT: undefined is not a value property
       "email": "bob.smith@example"
     }
   ],
   "roomDetails": {
     "type": "Suite",
     "pricePerNight": 200,
-    "amenities": ["WiFi", "Breakfast", "Parking",]
+    "amenities": ["WiFi", "Breakfast", "Parking",] // EDIT: trailing comma after "Parking"
   }
 }
-`;
+`; // EDIT: backtick and semicolon are unnecessary 
 
 
 // ============================================
@@ -91,11 +91,15 @@ const invalidBookingJSON = `
 💬 Reflect and answer the following:
 
 1️⃣ What tools or techniques did you use to identify the errors?
+I pasted the code into a JSON file in VSCode and scanned the code. I was able to spot some errors myself, and others were underlined in red
 
 2️⃣ How did you confirm that your corrected JSON file was valid?
+The JSON file had no red marks on it. I also pasted the fixed code into Code Beautify, which validated that the code is valid JSON. 
 
 3️⃣ Which errors were the most difficult to spot? Why?
+Line 1, which wrapped the entire JSON code in a variable, was the most difficult to spot. I think it's because it's written in a .js file, where we're used to seeing variable declarations. It's also not a syntactical error. 
 
 4️⃣ What strategies can help you avoid these kinds of errors in the future?
    (e.g., syntax highlighting, linters, writing JSON by example)
+Using linters can certainly help. When writing JSON in VSCode, I take a pause and double check what I'm doing whenever I see a red underline or an italicized word - that usually means my syntax is incorrect. 
 */
